@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: publish-package-signing-public-keys
@@ -45,10 +46,74 @@ jobs:
             exit 1
           fi
 
-          gpg --batch --yes --armor --export "$fingerprint" > openrtmp.asc
-          gpg --batch --yes --export "$fingerprint" > openrtmp.gpg
+          # Keep the previously published key in the exported keyring so a
+          # rotation publishes a transition keyring (K0 + K1) rather than
+          # replacing K0 before clients can verify K1 signatures.
+          old_keyring="$RUNNER_TEMP/openrtmp-old.asc"
+          if [[ -s openrtmp.asc ]]; then
+            cp openrtmp.asc "$old_keyring"
+          fi
+          gpg --batch --yes --armor --export "$fingerprint" > "$RUNNER_TEMP/openrtmp-new.asc"
+          if [[ -s "$old_keyring" ]]; then
+            gpg --batch --import "$old_keyring"
+          fi
+          gpg --batch --yes --armor --export > openrtmp.asc
+          gpg --batch --yes --export > openrtmp.gpg
+
+          # Both the key that signed today and the key clients still trust must
+          # end up in the published keyring; otherwise the rotation breaks
+          # verification for one side.
+          expected="$RUNNER_TEMP/openrtmp-expected-fprs"
+          {
+            gpg --batch --with-colons --import-options show-only --import < "$RUNNER_TEMP/openrtmp-new.asc"
+            if [[ -s "$old_keyring" ]]; then
+              gpg --batch --with-colons --import-options show-only --import < "$old_keyring"
+            fi
+          } 2>/dev/null | awk -F: '$1 == "fpr" { print $10 }' | sort -u > "$expected"
+
+          for keyring in openrtmp.asc openrtmp.gpg; do
+            published="$RUNNER_TEMP/openrtmp-published-fprs"
+            gpg --batch --with-colons --import-options show-only --import < "$keyring" 2>/dev/null \
+              | awk -F: '$1 == "fpr" { print $10 }' | sort -u > "$published"
+            if [[ -n "$(comm -23 "$expected" "$published")" ]]; then
+              echo "$keyring is missing a key the rotation must keep." >&2
+              exit 1
+            fi
+          done
 
           echo "Exported APT public key $fingerprint"
+
+      - name: Re-sign APT metadata with the current key
+        env:
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          fingerprint="$(
+            gpg --batch --with-colons --list-secret-keys \
+              | awk -F: '$1 == "fpr" { print $10; exit }'
+          )"
+
+          signed=0
+          for release in debian/dists/*/Release ubuntu/dists/*/Release; do
+            [[ -f "$release" ]] || continue
+            directory="$(dirname "$release")"
+            gpg --batch --yes --pinentry-mode loopback \
+              --passphrase "${APT_GPG_PASSPHRASE:-}" --local-user "$fingerprint" \
+              --clearsign --output "$directory/InRelease" "$release"
+            gpg --batch --yes --pinentry-mode loopback \
+              --passphrase "${APT_GPG_PASSPHRASE:-}" --local-user "$fingerprint" \
+              --armor --detach-sign --output "$directory/Release.gpg" "$release"
+            signed=$((signed + 1))
+          done
+
+          if [[ "$signed" -eq 0 ]]; then
+            echo "No APT Release files found to re-sign." >&2
+            exit 1
+          fi
+
+          echo "Re-signed $signed APT Release files with $fingerprint"
 
       - name: Publish Alpine public key
         env:
@@ -70,6 +135,7 @@ jobs:
           fi
 
       - name: Commit public keys
+        id: publish
         shell: bash
         run: |
           set -euo pipefail
@@ -77,12 +143,65 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add openrtmp.asc openrtmp.gpg openrtmp-alpine.rsa.pub
+          git add openrtmp.asc openrtmp.gpg openrtmp-alpine.rsa.pub debian ubuntu
 
           if git diff --cached --quiet; then
-            echo "Public signing keys are already up to date."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "Public signing keys and APT metadata are already up to date."
             exit 0
           fi
 
-          git commit -m "Publish package signing public keys"
+          git commit -m "Publish package signing public keys and re-sign APT metadata"
           git push origin main
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the keyring before the signatures it verifies
+        # A K1-signed InRelease must never reach clients while the webroot
+        # still offers a K0-only keyring, so the transition keyring (K0 + K1)
+        # is deployed first and the rotation stops if that upload fails.
+        # K0 stays in the keyring; retiring it is a separate manual step.
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          since="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          gh workflow run publish-sftp.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref main \
+            -f target=keys
+
+          run_id=""
+          for _ in $(seq 1 30); do
+            run_id="$(
+              gh run list --repo "$GITHUB_REPOSITORY" --workflow publish-sftp.yml \
+                --branch main --event workflow_dispatch --limit 20 \
+                --json databaseId,createdAt \
+                | jq -r --arg since "$since" \
+                  '[.[] | select(.createdAt >= $since)] | .[0].databaseId // empty'
+            )"
+            [[ -n "$run_id" ]] && break
+            sleep 5
+          done
+
+          if [[ -z "$run_id" ]]; then
+            echo "Could not find the dispatched keyring upload run." >&2
+            exit 1
+          fi
+
+          # --exit-status fails this step, so the signed metadata is not
+          # deployed unless the keyring is already live.
+          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
+
+      - name: Deploy re-signed repository to SFTP
+        # A push made with GITHUB_TOKEN does not trigger the SFTP workflow.
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run publish-sftp.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref main \
+            -f target=apt
