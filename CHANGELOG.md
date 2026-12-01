@@ -5,6 +5,20 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.17.4] — 2026-12-01
+
+### Fixed
+- `publish-signing-public-keys` re-signs every APT `Release`/`InRelease` with
+  the current key, so a signing-key rotation no longer leaves the indexes
+  signed by the old key after the no-op publish gate.
+- The exported keyring keeps the previously published public key alongside the
+  new one, so a rotation publishes a transition keyring instead of dropping
+  the old key immediately. The workflow now checks that both keys are in the
+  published `openrtmp.asc`/`openrtmp.gpg`.
+- A rotation deploys the keyring first and waits for that upload, then
+  publishes the re-signed metadata (`publish-sftp.yml -f target=keys`), so no
+  client sees a K1-signed `InRelease` while the site still serves K0 only.
+
 ### Changed
 - The package website has a new layout: a hero with a platform index, tabbed
   install snippets for every supported ecosystem (each with copy button), and

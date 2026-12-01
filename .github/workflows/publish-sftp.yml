@@ -11,7 +11,7 @@ on:
         required: true
         type: choice
         default: all
-        options: [all, apt, debian, ubuntu, alpine, rpm, arch, windows, homebrew]
+        options: [all, keys, apt, debian, ubuntu, alpine, rpm, arch, windows, homebrew]
       full_sync:
         description: "Re-upload every package (for host migration/recovery)"
         required: false
@@ -29,9 +29,45 @@ jobs:
   validate:
     uses: ./.github/workflows/validate-web.yml
 
-  packages:
+  keys:
     needs: validate
-    if: ${{ github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'apt' || inputs.target == 'debian' || inputs.target == 'ubuntu' || inputs.target == 'alpine' || inputs.target == 'rpm' || inputs.target == 'arch' || inputs.target == 'windows' || inputs.target == 'homebrew' }}
+    if: ${{ github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'apt' || inputs.target == 'keys' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout keyring and deployment script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Cone mode only accepts directories, and the keyring lives at the
+          # repository root.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts
+            openrtmp.asc
+            openrtmp.gpg
+            openrtmp-alpine.rsa.pub
+
+      - name: Install SFTP transfer client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lftp
+
+      - name: Sync public signing keys
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || 'vweb03.eu' }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          DEPLOY_USERNAME: ${{ secrets.DEPLOY_USERNAME }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_REMOTE_PATH: ${{ secrets.DEPLOY_REMOTE_PATH }}
+        run: bash scripts/deploy-packages-sftp.sh keys
+
+  packages:
+    needs: [validate, keys]
+    # `keys` only runs for push/all/apt, so a skipped keyring upload must not
+    # skip the other package targets; a failed one must stop them.
+    if: ${{ needs.validate.result == 'success' && needs.keys.result != 'failure' && needs.keys.result != 'cancelled' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'apt' || inputs.target == 'debian' || inputs.target == 'ubuntu' || inputs.target == 'alpine' || inputs.target == 'rpm' || inputs.target == 'arch' || inputs.target == 'windows' || inputs.target == 'homebrew') }}
     runs-on: ubuntu-latest
     environment: production
     strategy:

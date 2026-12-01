@@ -2,9 +2,9 @@
 # Publish a static site or one package ecosystem via SFTP, incrementally.
 set -euo pipefail
 
-mode="${1:?Expected site or a package repository name}"
+mode="${1:?Expected site, keys, or a package repository name}"
 case "$mode" in
-  site|debian|ubuntu|alpine|rpm|arch|windows|homebrew) ;;
+  site|keys|debian|ubuntu|alpine|rpm|arch|windows|homebrew) ;;
   *) echo "Unsupported publish target: $mode" >&2; exit 2 ;;
 esac
 
@@ -53,6 +53,23 @@ remote_command() {
 # directory returns SSH_FX_FAILURE even though cd into it succeeds.
 # Check access before hydrating multi-gigabyte package blobs.
 remote_command "cd \"$remote\""
+
+if [[ "$mode" == "keys" ]]; then
+  # The keyring must be live before the metadata it verifies: a client that
+  # fetches a K1-signed InRelease while the webroot still serves K0 cannot
+  # verify it. Deploying only these files keeps that window closed.
+  stage="$RUNNER_TEMP/openrtmp-keys"
+  rm -rf "$stage"
+  mkdir -p "$stage"
+  for key in openrtmp.asc openrtmp.gpg openrtmp-alpine.rsa.pub; do
+    [[ -f "$key" ]] || { echo "Missing public key file: $key" >&2; exit 1; }
+    cp "$key" "$stage/$key"
+  done
+  echo "Publishing public signing keys to $DEPLOY_HOST."
+  remote_command "mirror -R --overwrite --no-perms --transfer-all \"$stage\" \"$remote\""
+  echo "Public signing keys are published."
+  exit 0
+fi
 
 if [[ "$mode" == "site" ]]; then
   python3 scripts/generate-package-site.py --output "$RUNNER_TEMP/package-site"
