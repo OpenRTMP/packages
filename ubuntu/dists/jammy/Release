@@ -5,60 +5,60 @@ Codename: jammy
 Architectures: amd64 arm64 armhf ppc64el riscv64 s390x
 Components: main
 Description: OpenRTMP APT repository
-Date: Tue, 01 Dec 2026 23:01:35 +0000
+Date: Wed, 02 Dec 2026 19:15:53 +0000
 MD5Sum:
- 8ebe840e4a1a02aa296a49a774048ff4             6091 Release
+ c22fc571f5a72dbd4dd78ebfd97b47ca             6091 Release
  a2024c0a2b267986ca2a2817ada147fb            14193 main/binary-amd64/Packages
- e2ff1e686db94bd88ffbdc7fa8f3bd85             2829 main/binary-amd64/Packages.gz
+ 5c00787da0e0c600804ead11286d0cc2             2829 main/binary-amd64/Packages.gz
  d3105b58836b67e6236179cb77a2c149            14193 main/binary-arm64/Packages
- 99823a4824470ba8b7f72c445d779c08             2847 main/binary-arm64/Packages.gz
+ 5df75e42225b01e26caca60962fa73ac             2847 main/binary-arm64/Packages.gz
  a70a59cd113915c92858457d8cc2f27a            14193 main/binary-armhf/Packages
- 1c4df3ff6bd252909e0463e677b1aaf4             2839 main/binary-armhf/Packages.gz
+ 3569646dbb0a761c345e0eccacee6f84             2839 main/binary-armhf/Packages.gz
  98000842adcea97454a71e53b2490e7b            14281 main/binary-ppc64el/Packages
- 900ab9f4ed883f3da0cc700f67902d3b             2853 main/binary-ppc64el/Packages.gz
+ c149bc790f4cb33c474a03ea1cf3620e             2853 main/binary-ppc64el/Packages.gz
  caa35bdcf14f17637fffb789fc4b366c            14281 main/binary-riscv64/Packages
- 36e7349437b1f1b32d39a06730045140             2848 main/binary-riscv64/Packages.gz
+ 9e58b0dc7f94ad84c8392a59b08dc304             2848 main/binary-riscv64/Packages.gz
  efc48d20aec4ccdb2668575389972ebd            14193 main/binary-s390x/Packages
- f6230d809cd59604dfc623711efd4389             2840 main/binary-s390x/Packages.gz
+ 21317cdb8e57699acdd999767af7c073             2840 main/binary-s390x/Packages.gz
 SHA1:
- d2f004dce886e144a2b901dd1c970ebf24816e13             6091 Release
+ c3362675c12d6f5fb8b4505dab4718fefc7737f3             6091 Release
  b490360a009d3d3cbe7cc0bca6065eec9ce87df3            14193 main/binary-amd64/Packages
- f34cfa3b8aa3f55092896dd2d3cffe6f19756a65             2829 main/binary-amd64/Packages.gz
+ 4bda1ab368bf737452eacb7bae9fb144ff6ba8e2             2829 main/binary-amd64/Packages.gz
  d3c4e041780449ba48925531581e8d04ab9b7c3d            14193 main/binary-arm64/Packages
- eed8e14ccf0ef9dc02a14db965f8c7ed2c0e828b             2847 main/binary-arm64/Packages.gz
+ f2056516f9a44295d316e1def308aa5588d6c9af             2847 main/binary-arm64/Packages.gz
  71f8d1cfa6d1da44b357e7582cf32a1d833ccfd1            14193 main/binary-armhf/Packages
- 02570bf1261e79b64dc213e67c9234ac55a7aaba             2839 main/binary-armhf/Packages.gz
+ 5e4ccc0be07ab12546cde5b29e0d2418cba5aefb             2839 main/binary-armhf/Packages.gz
  15ad62097d39ed26615db04d01c5584f77391945            14281 main/binary-ppc64el/Packages
- 04510ff1e67ddb96d8eb0cc0c3647f748e8de725             2853 main/binary-ppc64el/Packages.gz
+ df488f8c01a86bbe4d00e22e8524ba4c36b30ce5             2853 main/binary-ppc64el/Packages.gz
  252203ed02b83b7570f1bfbdbbd0b9e6bd04881d            14281 main/binary-riscv64/Packages
- e5498f2260ecb2dac1822aeec9700d43423cb25f             2848 main/binary-riscv64/Packages.gz
+ 380ed5dccfefb7e64ae9650d8c48491d3ad32c55             2848 main/binary-riscv64/Packages.gz
  c092516fc26fbc63b6ce28ef1ca960508259b185            14193 main/binary-s390x/Packages
- 47c69f9930571c1d03cd1e5418918ccf3de49e04             2840 main/binary-s390x/Packages.gz
+ 9ef96248c9f03449114aceac20f784eeed1e31a4             2840 main/binary-s390x/Packages.gz
 SHA256:
- aeba37c9c4f0288659441a537dcfdee66108410420dc4ac0173d14c71f6450e5             6091 Release
+ b75fd9ae557086418c6be770d881236c2d9c11b1d22a825287a3946f82510f4b             6091 Release
  e3e227abac9db347e837f631dfacc842e6a1a595bf839fbff3b8861f638171dc            14193 main/binary-amd64/Packages
- 3a77c8a1ecc2097b7aa32c7dda314db003791a5865a2b211b3d627e83bee45c7             2829 main/binary-amd64/Packages.gz
+ c93f563fd7635d1ef08ace6b70a7e0dfe0813c39f2146aa7748ee21dd11abd2b             2829 main/binary-amd64/Packages.gz
  43d94fef8ef9fb2c98f79070779cedf49c24f548bf8b99adf760c55707f6c0b5            14193 main/binary-arm64/Packages
- 993c6f965534e1cb75561823d826117b7fc0f9fbb2b8d21f9c14cc68651c0e0e             2847 main/binary-arm64/Packages.gz
+ fedd866ba6badf1b48af94b83da97fbd50ba85528e88ba564053b5eea1915079             2847 main/binary-arm64/Packages.gz
  c4f909597842910e94cf099f05f5a68e87a68e793a7672f66fbc38b7245715d9            14193 main/binary-armhf/Packages
- 10ef4f21440397b6475b8fdf369891c2ddcda913948039d24c2124fd4b7f0982             2839 main/binary-armhf/Packages.gz
+ 75c65585e20ab33053fe487d3f46f3f9f05c5326aa20e1411c7e77b35e81c0b0             2839 main/binary-armhf/Packages.gz
  7b559167be9a9e2f8ee112b99f70f1f4f5ccc4efb65237feb229efcb1e2c02f5            14281 main/binary-ppc64el/Packages
- 855fd6e5f42f5dce1bf3244ffaa6bda652d64bf670d708bf7edbf6a0e475ed2d             2853 main/binary-ppc64el/Packages.gz
+ 21983f60444a2025c235768403337246d59abcd96b57918642221f70762b007b             2853 main/binary-ppc64el/Packages.gz
  08e0a8667e07133dde6891c3ae16d55a23f438312a3f3c89f3ec7da34e429021            14281 main/binary-riscv64/Packages
- 12ad8296444d5d654085b6ce0e2f55e83b5353a98782a8b5e8b713f3e127f807             2848 main/binary-riscv64/Packages.gz
+ bec4468630b65d6fa17acf6944f4af68e46508724e9d2f0457169b40cedc2175             2848 main/binary-riscv64/Packages.gz
  eddbceeca4b5c47cfe6f11daaa98f9cf569e93e4faa2475b21a382bb3afd2ca4            14193 main/binary-s390x/Packages
- d78eace0a7ea8c172c5c20de943faec957151bb615c9429ab02872c81cd2693c             2840 main/binary-s390x/Packages.gz
+ cc455c2eb8f86799716969c02d5e4cc3d7e2a62c8dd2d77a47cbfd126107760a             2840 main/binary-s390x/Packages.gz
 SHA512:
- 53bb63838b4ad99461ebc48e32578b03b13db6514c10e65bcca81871ed50151222455c208855d011314bec701a2f33de1936c203b8b13271a24a3f9f70d3471a             6091 Release
+ d493c259f582e501c553eb80841085378d52177dd3f54cbcecb8f7b9a91bf8d79120e2f1caaad6179c6d872fe0df1619d0d8985c8171067ca711d90638e63792             6091 Release
  b496dd2ad1a3696076349346cf2626054ea6c48792186d1e0cfb885d77dd6eec3072ef5887c9fe11215574d0261d7cd483e780cfc17d87d3e6dbb58ed6dbf0cc            14193 main/binary-amd64/Packages
- 0a08d46100bfc1daa8ed07729bd516f000556f2145c7a17d15c041459c0a6524d3deca79c3360a70e9fdbadb00ea251b80e18ae14d4c0d978a200995ae93a3aa             2829 main/binary-amd64/Packages.gz
+ 087dc32c0c9a737a008f128e9096bf9e4090d791a0dab94842de973f5f4bd3307b14f55d60bc7fdd97ac4dedab563501ae94d44149723516afbbd56c8cb205f6             2829 main/binary-amd64/Packages.gz
  899bbab968d37c05d66b01997a49f852638761bae03d24a9efe4b985d7af7b6ac1260e04d95e502f26fabd54febacd1c396590e0543e70098d7ffd9b2c991ab9            14193 main/binary-arm64/Packages
- cabc8c830d72b515709caf04deb6499310cfb24a221c349df8975100c7cc3d5fa5c7bb6c0412ec3021ae119377d91911fd349b4327ba451c0a21e1524d37ccb9             2847 main/binary-arm64/Packages.gz
+ 5aa425c7ee5f6434f2b36dc7fb13ea651966a882cf1b763b94d98e1eb595dd8e871486b27f1199f15a39f5ad5ec9e20e4053a50d1c6136afbe0a612b27e387c0             2847 main/binary-arm64/Packages.gz
  4ae2d146928f6156447f027ebf2f329e7bc78d40b878744d2b5f838565042c012a7efb8589702907b8e03a8514370fbacb8e8c86e03f0cd5471306c18b1b00d0            14193 main/binary-armhf/Packages
- d8259e11f7a02882837cf79c8af0ad89ec71b610fefd8ea142228a091d6032e55f077610bd91fa0f43b34eee838c961533ec12b0b6bc9db0100ac528129ba258             2839 main/binary-armhf/Packages.gz
+ e18676e150a3a92d9867ccbb5f981fe3f144b73c1e17131fde4f483d28cf42132444dc34a0dc8142908becd21c3dc33e072a5bebc880314067b55a6421b3d447             2839 main/binary-armhf/Packages.gz
  bde4d1840e8f6e54e46aafa6106c0ca3f543bb3164d9ada163cb5ed7e7570103958a0a8b57676658df0ae34530410d6824e5b3a21a616a4904402ae7c80ac54a            14281 main/binary-ppc64el/Packages
- 1fcdd59cb82ece26b73fa94e42551af12168965157229c41d1286bef24af38677fc2ba9de6a35cd2f304e86c93fb182d5faf839096883c4d7ef93820b2867495             2853 main/binary-ppc64el/Packages.gz
+ 6822b6486906e5e53de42876b87b2a6dabbfb631b2ecf1966eaf91a260bc486cd706d80a7181a61614ee714493d383e5b5932ceb29d53fa2bd496c139026da10             2853 main/binary-ppc64el/Packages.gz
  4d0307876cb253aeed72f431f3faa27f318c5d6adf807fdad385e78f7be6d6770408b5fde630084b5084de6e59557b7c296af74536dd38c9c2966d8262e72950            14281 main/binary-riscv64/Packages
- 2050f8a31050ae907cc3695a38660e4292a471de686fe8b7e8e661d360dec989e30b0b473887d5fcf6173f14ac1537f2da51524f738aecded1ca65f47fd2fd82             2848 main/binary-riscv64/Packages.gz
+ 047dd597722782b6b51460c3150f606ae67bfb9260c0793d6c80a8264f0f08bcf850862c277c24dc052b927569887b7858955303e1022a28236f038530202240             2848 main/binary-riscv64/Packages.gz
  fed48829db0d2067cdf8aada50fa226169e240c694859b9049506f9e3e6fb612c6aa43d16c2826daf3808260bf252f5148b02748e69a791aa337e9ba81990041            14193 main/binary-s390x/Packages
- e9815e8cae5ec0740a0dcc41fee40a601d3b7394ed6ca474551b36aa416b498c40a284fa0b341537b32bdeba7d817623677442d88a5842b4ce4ff9ef2aae33db             2840 main/binary-s390x/Packages.gz
+ 018a77f86c51fdee56bf8028b5aed2a5977efb8d3e80be3e6930c646109bb6763cc6e2ae5a0e64b0659fe64ea10464f1a1630084588b5f7f229844b3fa85fca2             2840 main/binary-s390x/Packages.gz
