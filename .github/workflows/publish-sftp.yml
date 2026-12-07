@@ -67,7 +67,7 @@ jobs:
     needs: [validate, keys]
     # `keys` only runs for push/all/apt, so a skipped keyring upload must not
     # skip the other package targets; a failed one must stop them.
-    if: ${{ needs.validate.result == 'success' && needs.keys.result != 'failure' && needs.keys.result != 'cancelled' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'apt' || inputs.target == 'debian' || inputs.target == 'ubuntu' || inputs.target == 'alpine' || inputs.target == 'rpm' || inputs.target == 'arch' || inputs.target == 'windows' || inputs.target == 'homebrew') }}
+    if: ${{ !cancelled() && needs.validate.result == 'success' && needs.keys.result != 'failure' && needs.keys.result != 'cancelled' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'apt' || inputs.target == 'debian' || inputs.target == 'ubuntu' || inputs.target == 'alpine' || inputs.target == 'rpm' || inputs.target == 'arch' || inputs.target == 'windows' || inputs.target == 'homebrew') }}
     runs-on: ubuntu-latest
     environment: production
     strategy:
