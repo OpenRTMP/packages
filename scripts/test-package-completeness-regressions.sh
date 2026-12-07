@@ -132,4 +132,14 @@ expect_pass bash "$OTHER_CHECK" arch
 rm "$archive"
 expect_fail bash "$OTHER_CHECK" arch
 
+# A dispatched publish with target=homebrew skips the `keys` job; the packages
+# job must still run. GitHub skips a job whose needed job was skipped unless
+# its `if` uses `always()`/`!cancelled()`, which is what broke the bottle
+# publish chain. `!cancelled()` is used so a cancelled run stops cleanly.
+publish_workflow="$REPO_ROOT/.github/workflows/publish-sftp.yml"
+if ! grep -Fq '!cancelled() && needs.validate.result == ' "$publish_workflow"; then
+    echo "publish-sftp.yml packages job must keep !cancelled() for a skipped keys job" >&2
+    exit 1
+fi
+
 echo "Package completeness regression tests passed."
