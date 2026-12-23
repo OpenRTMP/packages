@@ -28,12 +28,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # No Intel entries: Homebrew no longer builds Intel bottles, so Rust,
+        # LLVM and OpenSSL would have to be built from source first.
         include:
           - { macos: sequoia, tag: arm64_sequoia, runner: macos-15 }
           - { macos: tahoe, tag: arm64_tahoe, runner: macos-26 }
           - { macos: golden_gate, tag: arm64_golden_gate, runner: xcode-27 }
-          - { macos: sequoia, tag: sequoia, runner: macos-15-intel }
-          - { macos: tahoe, tag: tahoe, runner: macos-26-intel }
 
     steps:
       - name: Checkout package repository
