@@ -236,11 +236,12 @@ brew install openrtmp/tap/librtmp2
 ```
 
 The formula is updated automatically when a new librtmp2 release is published.
-On macOS Sequoia, Tahoe, and Golden Gate (arm64) - plus Sequoia and Tahoe
-on Intel, where GitHub still offers an Intel runner - `brew install`
-fetches a precompiled bottle instead of building from source; other
-platforms, including macOS Sonoma (whose GitHub Actions runner is
-deprecated), build librtmp2 locally.
+On macOS Sequoia, Tahoe, and Golden Gate (arm64), `brew install` fetches a
+precompiled bottle instead of building from source; other platforms, including
+macOS Sonoma (whose GitHub Actions runner is deprecated), build librtmp2
+locally. On Intel Macs this can take hours, because
+[Homebrew no longer builds Intel bottles](https://docs.brew.sh/Support-Tiers)
+for the build dependencies either.
 
 ## Windows
 

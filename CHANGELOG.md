@@ -5,6 +5,11 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Removed
+- Homebrew bottles for Intel Macs. Homebrew no longer builds Intel bottles for
+  Rust, LLVM and OpenSSL, so the Intel jobs failed and kept the arm64 bottles
+  from being published.
+
 ## [0.17.4] — 2026-12-01
 
 ### Fixed
