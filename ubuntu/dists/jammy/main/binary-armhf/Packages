@@ -169,6 +169,23 @@ Description: RTMP and RTMPS protocol library
  shared library and stable C-compatible FFI.
 
 Package: librtmp2
+Version: 0.17.7-1~jammy1
+Architecture: armhf
+Maintainer: OpenRTMP <info@openrtmp.org>
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.3), libssl3 (>= 3.0.0~~alpha1)
+Filename: pool/main/l/librtmp2/librtmp2_0.17.7-1~jammy1_armhf.deb
+Size: 408802
+MD5sum: e13418968ef270187a09694d077cfd1c
+SHA1: 55f7a8a3e50667fe4a731fef55c3a92dbda2c77c
+SHA256: 83ff8379f091cc543b8c57659be9d9c9e9f59d83addd46a9485bbdf65bc5b599
+Section: libs
+Priority: optional
+Homepage: https://github.com/OpenRTMP/librtmp2
+Description: RTMP and RTMPS protocol library
+ librtmp2 provides Legacy RTMP and Enhanced RTMP support through a native
+ shared library and stable C-compatible FFI.
+
+Package: librtmp2
 Version: 0.7.0-1+jammy1
 Architecture: armhf
 Maintainer: OpenRTMP <info@openrtmp.org>
@@ -382,6 +399,23 @@ Size: 5093270
 MD5sum: 2296a1d209b6d007cb7f4c3cf19cf30c
 SHA1: 1f4417da1b9d49a8cb498d874b5e4523971dc813
 SHA256: 29509d1be346d979e3c75c9b37c3486ce9ec817275c384178a12b045c1e6bb73
+Section: libdevel
+Priority: optional
+Homepage: https://github.com/OpenRTMP/librtmp2
+Description: Development files for librtmp2
+ This package contains the C header, static library, and pkg-config metadata
+ required to build software against librtmp2.
+
+Package: librtmp2-dev
+Version: 0.17.7-1~jammy1
+Architecture: armhf
+Maintainer: OpenRTMP <info@openrtmp.org>
+Depends: librtmp2 (= 0.17.7-1~jammy1)
+Filename: pool/main/l/librtmp2/librtmp2-dev_0.17.7-1~jammy1_armhf.deb
+Size: 5085480
+MD5sum: afec1e98f1b2184303f46e00777f1a60
+SHA1: 7109259f96b7a2fbc601d5535fc469364cfb32b1
+SHA256: 4f8b749ba5571b779b14a27959cdab3d38c34cdebe4c60089fb5091e250c2300
 Section: libdevel
 Priority: optional
 Homepage: https://github.com/OpenRTMP/librtmp2

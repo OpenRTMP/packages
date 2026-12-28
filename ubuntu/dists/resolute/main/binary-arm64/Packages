@@ -169,6 +169,23 @@ Description: RTMP and RTMPS protocol library
  shared library and stable C-compatible FFI.
 
 Package: librtmp2
+Version: 0.17.7-1~resolute1
+Architecture: arm64
+Maintainer: OpenRTMP <info@openrtmp.org>
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libssl3t64 (>= 3.0.0)
+Filename: pool/main/l/librtmp2/librtmp2_0.17.7-1~resolute1_arm64.deb
+Size: 387330
+MD5sum: f965ea33b0ac1b8fb3cbfbd4163edca2
+SHA1: 68ef4e1996b42d014f072c64652c1bbb32bf9c49
+SHA256: a3722b5ac0abc9c8c9173793bc44052cce920752c58b08112f2892324befa703
+Section: libs
+Priority: optional
+Homepage: https://github.com/OpenRTMP/librtmp2
+Description: RTMP and RTMPS protocol library
+ librtmp2 provides Legacy RTMP and Enhanced RTMP support through a native
+ shared library and stable C-compatible FFI.
+
+Package: librtmp2
 Version: 0.7.0-1+resolute1
 Architecture: arm64
 Maintainer: OpenRTMP <info@openrtmp.org>
@@ -382,6 +399,23 @@ Size: 4762010
 MD5sum: 9c4da8bf11bea1e40025f4dd4b47aaf9
 SHA1: 36cbef7cb91ccfe05762b6effe2a77e2ee2ed8ea
 SHA256: 4dcb45e9c259e63718a05818980098a4fd17d3e688984cd70bed0532b919a385
+Section: libdevel
+Priority: optional
+Homepage: https://github.com/OpenRTMP/librtmp2
+Description: Development files for librtmp2
+ This package contains the C header, static library, and pkg-config metadata
+ required to build software against librtmp2.
+
+Package: librtmp2-dev
+Version: 0.17.7-1~resolute1
+Architecture: arm64
+Maintainer: OpenRTMP <info@openrtmp.org>
+Depends: librtmp2 (= 0.17.7-1~resolute1)
+Filename: pool/main/l/librtmp2/librtmp2-dev_0.17.7-1~resolute1_arm64.deb
+Size: 4760820
+MD5sum: e093ab21c9bde2a9a35b58fb4690dc99
+SHA1: 7f0aed58273fde96d039386e2c18a295c1b0062a
+SHA256: e3640c8606ad8fee652da67a99a750d414ae951c90a5ae1e7f659e7571627f1e
 Section: libdevel
 Priority: optional
 Homepage: https://github.com/OpenRTMP/librtmp2
